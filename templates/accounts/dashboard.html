@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white p-3">
+            <h4>Students</h4>
+            <p>Manage all students</p>
+            <a href="/students/" class="btn btn-light">View</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-3">
+            <h4>Teachers</h4>
+            <p>Manage all teachers</p>
+            <a href="/teachers/" class="btn btn-light">View</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-danger text-white p-3">
+            <h4>Logout</h4>
+            <p>Exit system</p>
+            <a href="/logout/" class="btn btn-light">Logout</a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

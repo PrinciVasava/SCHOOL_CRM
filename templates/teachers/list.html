@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Teachers</h2>
+    <a href="/teachers/add/" class="btn btn-success">+ Add Teacher</a>
+</div>
+
+<table class="table table-bordered table-hover bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Subject</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th width="200">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for t in teachers %}
+        <tr>
+            <td>{{ t.name }}</td>
+            <td>{{ t.subject }}</td>
+            <td>{{ t.email }}</td>
+            <td>{{ t.phone }}</td>
+            <td>
+                <a href="/teachers/update/{{ t.id }}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="/teachers/delete/{{ t.id }}" class="btn btn-sm btn-danger"
+                   onclick="return confirm('Delete this teacher?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
